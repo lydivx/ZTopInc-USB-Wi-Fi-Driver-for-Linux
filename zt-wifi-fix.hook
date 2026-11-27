@@ -1,0 +1,20 @@
+#!/bin/sh
+LOG=/var/log/zt-wifi-fix.log
+IFACE=$(basename /sys/class/net/wlx* 2>/dev/null | head -n1)
+echo "$(date): $1 $2 IFACE=$IFACE" >> $LOG
+case "$1 $2" in
+  "pre suspend")
+    [ -n "$IFACE" ] && nmcli device disconnect "$IFACE" 2>/dev/null || true
+    [ -n "$IFACE" ] && ip link set "$IFACE" down 2>/dev/null || true
+    sleep 2
+    modprobe -r zt9101_ztopmac_usb 2>>$LOG || echo "rmmod failed $?" >> $LOG
+    lsmod | grep zt9101 >> $LOG || echo "unloaded OK v2" >> $LOG
+    ;;
+  "post suspend")
+    sleep 3
+    modprobe zt9101_ztopmac_usb 2>>$LOG || echo "modprobe failed $?" >> $LOG
+    sleep 3
+    lsmod | grep zt9101 >> $LOG || echo "reload failed" >> $LOG
+    echo "v2 ready, connect manually when desktop settled" >> $LOG
+    ;;
+esac

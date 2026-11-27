@@ -1,0 +1,14 @@
+--- a/os/linux/hif/usb.c	2025-06-25 14:12:00.000000000 +0000
++++ b/os/linux/hif/usb.c	2025-06-25 14:12:00.000000000 +0000
+@@ -16,10 +16,11 @@
+ #include <linux/usb.h>
+ #include <linux/module.h>
+ #include <linux/vmalloc.h>
+ #include <linux/slab.h>
+ #include <linux/skbuff.h>
+ 
++#include <linux/version.h>
+ #include "common.h"
+ #include "usb.h"
+ #include "hif.h"
+ #include "power.h"
