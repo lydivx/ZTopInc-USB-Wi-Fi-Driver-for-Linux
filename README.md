@@ -12,6 +12,7 @@ Install:
 
 Other kernels may need a rebuild. If the module fails to load, disable Secure Boot.
 If you need any kind of help email me at lukedavidson@aster.cx or if you need need the driver for a different kernel i'll be happy to rebuild it and send you the new driver!
+Also tell me if the driver doesn't work for you i'll update it.
 
 ## Images  
 ![ZTopInc WiFi Adapter](https://github.com/apris2/driver_usb_wireless_adapter_ZTopIncop/raw/main/IMG1.jpg)  
