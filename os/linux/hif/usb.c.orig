@@ -56,7 +56,7 @@ static inline zt_s32 endpoint_is_int_out(const struct
 static inline zt_s32 endpoint_is_int_in(const struct
                                         usb_endpoint_descriptor *epd)
 {
-    return (usb_endpoint_is_bulk_out(epd));
+    return usb_endpoint_is_int_in(epd);
 }
 
 static inline zt_s32 endpoint_is_bulk_in(const struct

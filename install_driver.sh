@@ -4,6 +4,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODULE="$SCRIPT_DIR/zt9101_ztopmac_usb.ko"
 INSTALL_DIR="/opt/ztop-driver"
+KVER="$(uname -r)"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "Error: must be run as root"
@@ -15,10 +16,21 @@ if [ ! -f "$MODULE" ]; then
     exit 1
 fi
 
+MODULE_KVER="$(modinfo -F vermagic "$MODULE" | awk '{print $1}')"
+if [ "$MODULE_KVER" != "$KVER" ]; then
+    echo "Error: module targets '$MODULE_KVER', but the running kernel is '$KVER'."
+    echo "Install matching headers, rebuild as your normal user, then rerun this installer:"
+    echo "  sudo apt install linux-headers-$KVER"
+    echo "  cd '$SCRIPT_DIR'"
+    echo "  make clean KVER=$KVER"
+    echo "  make KVER=$KVER -j\$(nproc)"
+    exit 1
+fi
+
 echo "Installing module to system..."
-mkdir -p /lib/modules/$(uname -r)/extra
-cp "$MODULE" /lib/modules/$(uname -r)/extra/
-depmod -a
+mkdir -p "/lib/modules/$KVER/extra"
+cp "$MODULE" "/lib/modules/$KVER/extra/"
+depmod -a "$KVER"
 
 echo "Installing firmware and config to $INSTALL_DIR..."
 mkdir -p "$INSTALL_DIR/fw"
