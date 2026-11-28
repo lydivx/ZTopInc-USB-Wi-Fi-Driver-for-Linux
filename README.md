@@ -2,7 +2,7 @@ ZTopInc 802.11n USB Wi-Fi driver for Linux (USB ID 350b:9101)
 
 Fork of driver_wifi_ztopinc with fixes (usb.c) and support for newer kernels.
 
-Tested on: Ubuntu 24.04, kernel 7.0.0-43-generic
+Tested and working before published on release.
 Included: driver source, firmware, and a prebuilt module for that kernel.
 
 Install:
