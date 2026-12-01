@@ -5,7 +5,8 @@ Fork of driver_wifi_ztopinc with fixes (usb.c) and support for newer kernels.
 Tested and working before published on release.
 Included: driver source, firmware, and a prebuilt module for that kernel.
 To check what kernel you have,run:
-uname -r
+1.uname -r
+2.Done
 
 Install:
 1. sudo apt install dkms build-essential git
